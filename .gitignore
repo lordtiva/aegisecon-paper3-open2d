@@ -1,0 +1,24 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+*.egg-info/
+dist/
+build/
+
+# Rust compiled binaries & target
+rust_verifier/target/
+*.dll
+*.so
+*.dylib
+*.dll.a
+*.lib
+*.pdb
+
+# Lean 4 build cache
+lean/.lake/
+
+# OS / Editor
+.DS_Store
+Thumbs.db

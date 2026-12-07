@@ -1,0 +1,32 @@
+{
+  "title": "AegisEcon Research Series — Paper 3/4: Debt Traps, Capital Flight, and Minimum Viable Scale (2D Open Economy)",
+  "description": "Zero-trust auditable public layer for Paper 3 of the AegisEcon Research Series: bilingual Typst manuscripts (EN/ES), Lean 4.36.0 formal proofs (CegisBellman2D, 0 sorry, 0 custom axioms), libm-free Rust TCB (cegis_bellman_v2), pure-Python 50-digit Decimal standalone auditor, 7 frozen certificates (cegis_certificates.json.xz), and adversarial mutation tests.",
+  "creators": [
+    {
+      "name": "Segura, Marcelo",
+      "affiliation": "AegisEcon Research"
+    }
+  ],
+  "upload_type": "publication",
+  "publication_type": "workingpaper",
+  "license": "MIT",
+  "keywords": [
+    "Debt traps",
+    "Capital flight",
+    "Sudden stop",
+    "2D Skiba points",
+    "Bellman barriers",
+    "Two-stage decomposition",
+    "Interval arithmetic",
+    "Doob optional stopping",
+    "Open economy",
+    "Lean 4"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "https://github.com/lordtiva/aegisecon-paper3-open2d",
+      "relation": "isSupplementTo",
+      "scheme": "url"
+    }
+  ]
+}

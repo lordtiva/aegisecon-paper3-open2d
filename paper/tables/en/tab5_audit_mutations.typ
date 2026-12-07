@@ -1,0 +1,26 @@
+#figure(
+  table(
+    columns: (1.45fr, 1.15fr, 0.72fr, 0.78fr, 2.35fr),
+    inset: 4.3pt,
+    align: (left, left, center, center, left),
+    stroke: 0.45pt + luma(160),
+    fill: (x, y) => if y == 0 { rgb("#0b2c4d") } else if calc.even(y) { rgb("#f6f9fc") } else { white },
+    table.header(
+      text(fill: white, weight: "bold", size: 7.6pt)[Test / Mutation],
+      text(fill: white, weight: "bold", size: 7.6pt)[Case],
+      text(fill: white, weight: "bold", size: 7.6pt)[Rust Code],
+      text(fill: white, weight: "bold", size: 7.6pt)[Python 50d Code],
+      text(fill: white, weight: "bold", size: 7.6pt)[Observed Diagnostic],
+    ),
+    [#text(size: 7.2pt)[Full Audit (Rust DLL)]], [#text(size: 7.2pt)[`7/7 frozen`]], [#text(size: 7.2pt)[`rc=0 (PASS)`]], [#text(size: 7.2pt)[`---`]], [#text(size: 7.0pt)[Elapsed: 69.80 s; SHA-256 (.json.xz archive):] #linebreak() #text(size: 6.2pt)[#raw("c0472723dc1e6792e7f426cd944492eb") #linebreak() #raw("681cfe7360194bb810c7ea6ed616a5bc")]],
+    [#text(size: 7.2pt)[Full Audit (50d Decimal)]], [#text(size: 7.2pt)[`7/7 frozen`]], [#text(size: 7.2pt)[`---`]], [#text(size: 7.2pt)[`rc=0 (PASS)`]], [#text(size: 7.0pt)[Elapsed: 0.33 s; SHA-256 (models payload):] #linebreak() #text(size: 6.2pt)[#raw("0df63ddeb407eebf46beff694c9ef44d") #linebreak() #raw("1840f1561f7019dc0b04c389b101f977")]],
+    [#text(size: 7.2pt)[M1: Psi_0 - 0.5 en nodo medio]], [#text(size: 7.2pt)[`case1a_mvs_open_th150`]], [#text(size: 7.2pt)[`rc=1 (FAIL)`]], [#text(size: 7.2pt)[`N/A (2D/3D)`]], [#text(size: 7.2pt)[case1a_mvs_open_th150: Techo Psi falló w=0: s1=True s2=False tail=True edge=True]],
+    [#text(size: 7.2pt)[M2: W_0 + 1.0 en nodo medio]], [#text(size: 7.2pt)[`case1a_mvs_open_th150`]], [#text(size: 7.2pt)[`rc=1 (FAIL)`]], [#text(size: 7.2pt)[`N/A (2D/3D)`]], [#text(size: 7.2pt)[Witness W failed w=0: continuous Stage 2/3 violation (max_ub = 0.4992 > 0 at (0.2004, -0.0250))]],
+    [#text(size: 7.2pt)[M3: B_0 + 1.0 en nodo medio]], [#text(size: 7.2pt)[`case1a_mvs_open_th150`]], [#text(size: 7.2pt)[`rc=1 (FAIL)`]], [#text(size: 7.2pt)[`N/A (2D/3D)`]], [#text(size: 7.2pt)[case1a_mvs_open_th150: Barrera B falló w=0: s1=False s2=True]],
+    [#text(size: 7.2pt)[M4: tail_C - 0.5]], [#text(size: 7.2pt)[`case1a_mvs_open_th150`]], [#text(size: 7.2pt)[`rc=1 (FAIL)`]], [#text(size: 7.2pt)[`N/A (2D/3D)`]], [#text(size: 7.2pt)[case1a_mvs_open_th150: Techo Psi falló w=0: s1=True s2=True tail=False edge=True]],
+    [#text(size: 7.2pt)[M5: J_Psi_bad - 0.5]], [#text(size: 7.2pt)[`case1a_mvs_open_th150`]], [#text(size: 7.2pt)[`rc=1 (FAIL)`]], [#text(size: 7.2pt)[`rc=1 (FAIL)`]], [#text(size: 7.2pt)[case1a_mvs_open_th150: bad_exit falló w=0: s1=False tail=False edge=False excl=True]],
+    [#text(size: 7.2pt)[M6: d_exit_cert - 1.0]], [#text(size: 7.2pt)[`case3_markov_ss_th150`]], [#text(size: 7.2pt)[`rc=1 (FAIL)`]], [#text(size: 7.2pt)[`rc=1 (FAIL)`]], [#text(size: 7.2pt)[case3_markov_ss_th150: Barrera B global_unconditional falló w=0: s1=True s2=True edge=True tail=False]],
+    [#text(size: 7.2pt)[M7: B_0 + 5.0 en TAG_BAD_EXIT]], [#text(size: 7.2pt)[`case3_markov_ss_th150`]], [#text(size: 7.2pt)[`rc=1 (FAIL)`]], [#text(size: 7.2pt)[`N/A (2D/3D)`]], [#text(size: 7.2pt)[case3_markov_ss_th150: Barrera B global_unconditional falló w=0: s1=False s2=True edge=False tail=True]],
+  ),
+  caption: [Timed independent audit of the frozen archive (`7/7` PASS) and rejection of 7 adversarial mutations on `case1a` and `case3`. Both full SHA-256 digests are reported: the compressed `.json.xz` archive and the canonical `models` payload.],
+) <tab:audit_mutations>

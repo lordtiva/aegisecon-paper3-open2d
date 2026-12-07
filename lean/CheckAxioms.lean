@@ -1,0 +1,25 @@
+import CegisBellman2D.Main
+
+#print axioms CegisBellman2D.lemma1_edge_pos
+#print axioms CegisBellman2D.lemma1_deriv_f_pos
+#print axioms CegisBellman2D.lemma1_strictMono_f
+#print axioms CegisBellman2D.lemma1_deriv_K_pos
+#print axioms CegisBellman2D.lemma1_strictMono_K
+#print axioms CegisBellman2D.lemma1_portfolio_pos
+#print axioms CegisBellman2D.Pwl1D.phi_seg_is_upper_bound
+#print axioms CegisBellman2D.Pwl1D.phi_seg_supergradient
+#print axioms CegisBellman2D.Pwl1D.phi_seg_concaveOn
+#print axioms CegisBellman2D.theorem1_two_stage_upper
+#print axioms CegisBellman2D.theorem1_global_value_upper
+#print axioms CegisBellman2D.theorem1_witness_lower
+#print axioms CegisBellman2D.lemma2_log_tail
+#print axioms CegisBellman2D.lemma2_2slope_markov
+#print axioms CegisBellman2D.lemma2_min_envelope_supersol
+#print axioms CegisBellman2D.default_Kinv_invariant
+#print axioms CegisBellman2D.lemma2_default_dominance
+#print axioms CegisBellman2D.theorem2_det_stationary_escape
+#print axioms CegisBellman2D.theorem2_det_nonstationary_chain
+#print axioms CegisBellman2D.pathProb_sum_one
+#print axioms CegisBellman2D.doob_optional_stopping_2d
+#print axioms CegisBellman2D.doob_escape_prob_lb
+#print axioms CegisBellman2D.doob_geometric_expected_time_ub

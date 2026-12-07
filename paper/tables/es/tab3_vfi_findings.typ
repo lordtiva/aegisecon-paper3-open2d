@@ -1,0 +1,27 @@
+#figure(
+  table(
+    columns: (1.05fr, 0.55fr, 0.72fr, 0.88fr, 0.92fr, 0.95fr, 0.92fr, 0.92fr, 0.92fr),
+    inset: 4.2pt,
+    align: (left, right, right, right, right, right, right, right, right),
+    stroke: 0.45pt + luma(160),
+    fill: (x, y) => if y == 0 { rgb("#0b2c4d") } else if calc.even(y) { rgb("#f6f9fc") } else { white },
+    table.header(
+      text(fill: white, weight: "bold", size: 7.4pt)[Benchmark],
+      text(fill: white, weight: "bold", size: 7.4pt)[$theta$],
+      text(fill: white, weight: "bold", size: 7.4pt)[$S_"aut"$],
+      text(fill: white, weight: "bold", size: 7.4pt)[$S_"open"(f=0)$],
+      text(fill: white, weight: "bold", size: 7.4pt)[Quita req. $(0.10, -0.123)$],
+      text(fill: white, weight: "bold", size: 7.4pt)[Reforma req. $(0.10, -0.123)$],
+      text(fill: white, weight: "bold", size: 7.4pt)[$Delta K'_G$ despegue ($p=0.20$)],
+      text(fill: white, weight: "bold", size: 7.4pt)[$Delta K'_G$ madura ($p=0.20$)],
+      text(fill: white, weight: "bold", size: 7.4pt)[$Delta f'_G$ madura ($p=0.20$)],
+    ),
+    [#text(size: 7.4pt)[MVS-Abierta]], [#text(size: 7.4pt)[`1.500`]], [#text(size: 7.4pt)[`0.0016`]], [#text(size: 7.4pt)[`2.51e-03`]], [#text(size: 7.4pt)[`+0.0166`]], [#text(size: 7.4pt)[`+10.0%`]], [#text(size: 7.4pt)[`+0.0049`]], [#text(size: 7.4pt)[`+0.0335`]], [#text(size: 7.4pt)[`+0.1020`]],
+    [#text(size: 7.4pt)[MVS-Abierta]], [#text(size: 7.4pt)[`1.250`]], [#text(size: 7.4pt)[`1.58e-05`]], [#text(size: 7.4pt)[`6.31e-05`]], [#text(size: 7.4pt)[`+0.0169`]], [#text(size: 7.4pt)[`+10.0%`]], [#text(size: 7.4pt)[`+0.0109`]], [#text(size: 7.4pt)[`-0.0987`]], [#text(size: 7.4pt)[`+0.2445`]],
+    [#text(size: 7.4pt)[MVS-Abierta]], [#text(size: 7.4pt)[`1.125`]], [#text(size: 7.4pt)[`1.00e-06`]], [#text(size: 7.4pt)[`1.00e-06`]], [#text(size: 7.4pt)[`+0.0170`]], [#text(size: 7.4pt)[`+10.0%`]], [#text(size: 7.4pt)[`+0.0124`]], [#text(size: 7.4pt)[`-0.0968`]], [#text(size: 7.4pt)[`+0.2062`]],
+    [#text(size: 7.4pt)[Argentina]], [#text(size: 7.4pt)[`1.500`]], [#text(size: 7.4pt)[`0.0020`]], [#text(size: 7.4pt)[`2.51e-03`]], [#text(size: 7.4pt)[`+0.0164`]], [#text(size: 7.4pt)[`+10.0%`]], [#text(size: 7.4pt)[`+0.0055`]], [#text(size: 7.4pt)[`+0.2035`]], [#text(size: 7.4pt)[`+0.0491`]],
+    [#text(size: 7.4pt)[Argentina]], [#text(size: 7.4pt)[`1.250`]], [#text(size: 7.4pt)[`3.16e-05`]], [#text(size: 7.4pt)[`8.91e-05`]], [#text(size: 7.4pt)[`+0.0167`]], [#text(size: 7.4pt)[`+20.0%`]], [#text(size: 7.4pt)[`+0.0092`]], [#text(size: 7.4pt)[`-0.2102`]], [#text(size: 7.4pt)[`+0.4349`]],
+    [#text(size: 7.4pt)[Argentina]], [#text(size: 7.4pt)[`1.125`]], [#text(size: 7.4pt)[`1.00e-06`]], [#text(size: 7.4pt)[`1.00e-06`]], [#text(size: 7.4pt)[`+0.0167`]], [#text(size: 7.4pt)[`+10.0%`]], [#text(size: 7.4pt)[`+0.0101`]], [#text(size: 7.4pt)[`-0.0006`]], [#text(size: 7.4pt)[`+0.1588`]],
+  ),
+  caption: [Hallazgos cuantitativos de la exploración VFI 2D: paradoja de apertura, trade-off Quita vs. Reforma y bifurcación política ($p_"rev"=0.20$). Notas: (a) en $theta = 1.125$, el valor `1.00e-06` corresponde al piso numérico de la grilla VFI ($S <= 10^(-6)$, consistente con el escalamiento asintótico $A^(-1\/(theta-1)) = A^(-8)$); (b) la reforma requerida en Argentina $theta = 1.25$ es `+20.0%` en la grilla F1 de paso $10%$ (`vfi2d_results.json`) y se afina a $+15%$ en el barrido fino de paso $5%$ de la Figura 2.],
+) <tab:vfi_findings>

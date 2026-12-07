@@ -1,0 +1,73 @@
+name: Verify AegisEcon Paper 3 (Zero-Trust Auditable Layer)
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  verify-tcb-and-audit:
+    name: Rust TCB, Zero-Libm Check, Standalone Auditor & Mutations
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install pytest
+        run: python -m pip install --upgrade pip && pip install pytest
+
+      - name: Run Rust TCB unit tests & build libm-free shared library
+        run: |
+          cd rust_verifier && cargo test && cd ..
+          python rust_verifier/build.py
+
+      - name: Verify zero non-stdlib imports in standalone auditor
+        run: |
+          python -c "
+          import ast, sys
+          src = open('auditor/audit_standalone.py', encoding='utf-8').read()
+          tree = ast.parse(src)
+          mods = {a.name.split('.')[0] for n in ast.walk(tree) if isinstance(n, ast.Import) for a in n.names} | {n.module.split('.')[0] for n in ast.walk(tree) if isinstance(n, ast.ImportFrom) and n.module}
+          non_std = sorted(m for m in mods if m not in sys.stdlib_module_names)
+          assert non_std == [], f'Non-stdlib imports: {non_std}'
+          print('auditor/audit_standalone.py: 0 non-stdlib imports OK')
+          "
+
+      - name: Audit frozen archive (Rust DLL + Pure-Python 50d)
+        run: |
+          python -u auditor/audit_standalone.py certificates/cegis_certificates.json.xz
+          python -u auditor/audit_standalone.py certificates/cegis_certificates.json.xz --pure-python
+
+      - name: Run adversarial mutation battery
+        run: python -m pytest tests/test_audit_mutations.py -v
+
+  verify-lean:
+    name: Build & Audit Lean 4.36.0 Formalization (0 sorry)
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install elan & build Lean 4 project
+        uses: leanprover/lean-action@v1
+        with:
+          lake-package-directory: lean
+          use-mathlib-cache: true
+
+      - name: Verify zero sorry and standard axioms only
+        working-directory: lean
+        run: |
+          if grep -rn '\bsorry\b' CegisBellman2D/ | grep -v '^\s*--\|/-!'; then
+            echo "Found sorry in Lean proof!"
+            exit 1
+          fi
+          lake env lean CheckAxioms.lean
